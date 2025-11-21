@@ -1,0 +1,72 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LLM Q&A — AI Feedback System</title>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h2>🤖 AI Question Sender</h2>
+
+    <input type="text" id="question" placeholder="Ask any question..." />
+    <button id="sendBtn">Send Question</button>
+
+    <div id="processed-box"><strong>Processed Question:</strong> Awaiting input...</div>
+    <div id="response-box">Awaiting your question...</div>
+
+    <footer>
+      Developed by Favour Matthew - 23CG034094<br />
+      Project: AI Feedback System
+    </footer>
+  </div>
+
+  <script>
+    async function sendQuestion() {
+      const questionInput = document.getElementById('question');
+      const responseDiv = document.getElementById('response-box');
+      const processedDiv = document.getElementById('processed-box');
+      const question = questionInput.value.trim();
+
+      if (!question) {
+        responseDiv.innerHTML = "⚠️ <strong>Please enter a question before sending.</strong>";
+        processedDiv.innerHTML = "<strong>Processed Question:</strong> Awaiting input...";
+        return;
+      }
+
+      responseDiv.innerText = "⏳ Sending question to AI... (may take a moment)";
+      processedDiv.innerHTML = "<strong>Processed Question:</strong> Processing...";
+
+      try {
+        const res = await fetch('/ask', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ question })
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          responseDiv.innerHTML = `❌ <strong>SERVER/AI ERROR</strong> (Status ${res.status}):<br>${data.answer}`;
+          processedDiv.innerHTML = `<strong>Processed Question:</strong> ${data.processed_question || 'Error'}`;
+          return;
+        }
+
+        processedDiv.innerHTML = `<strong>Processed Question:</strong> <code>${data.processed_question}</code>`;
+        responseDiv.innerHTML = `✅ <strong>AI Response:</strong><br><br>${marked.parse(data.answer)}`;
+
+      } catch (err) {
+        responseDiv.innerHTML = `❌ <strong>NETWORK ERROR:</strong> ${err.message}`;
+        processedDiv.innerHTML = "<strong>Processed Question:</strong> Network error.";
+      }
+    }
+
+    document.getElementById('sendBtn').addEventListener('click', sendQuestion);
+    document.getElementById('question').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') sendQuestion();
+    });
+  </script>
+</body>
+</html>

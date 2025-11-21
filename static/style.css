@@ -1,0 +1,27 @@
+/* static/style.css */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f0f2f5;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+.container {
+  max-width: 600px;
+  width: 100%;
+  margin: auto;
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+h2 { text-align:center; color:#1a73e8; margin-bottom:20px; }
+input, button { width:100%; padding:12px; margin-top:15px; font-size:16px; border-radius:8px; box-sizing:border-box; }
+input#question { border:1px solid #ccc; }
+button { background-color:#1a73e8; color:white; border:none; cursor:pointer; }
+button:hover { background-color:#0b50a3; }
+#response-box { margin-top:25px; padding:15px; background:#eaf1fb; border-left:5px solid #1a73e8; border-radius:8px; min-height:50px; color:#333; font-size:15px; }
+#processed-box { margin-top:15px; padding:10px 15px; background:#fff3cd; border:1px dashed #ffe082; border-radius:8px; color:#333; font-size:14px; }
+footer { margin-top:30px; font-size:12px; color:#777; text-align:center; }
